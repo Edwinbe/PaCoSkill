@@ -1,13 +1,13 @@
 <h1 align="center">
-  <img src="assets/skillcomposer/logo.png" alt="SkillComposer" width="480"><br>
+  <img src="assets/skillcomposer/logo.png" alt="PaCoSkill" width="480"><br>
   <sup>Beyond Individual Matching: Towards Compositional Multi-Skill Retrieval</sup>
 </h1>
 
 <p align="center">
-  <a href="https://github.com/Edwinbe/SkillComposer/releases/tag/v0.1.0" title="View the v0.1.0 release on GitHub"><img src="assets/skillcomposer/badges/badge-release.svg" alt="Release v0.1.0"></a>
+  <a href="https://github.com/Edwinbe/PaCoSkill/releases/tag/v0.1.0" title="View the v0.1.0 release on GitHub"><img src="assets/skillcomposer/badges/badge-release.svg" alt="Release v0.1.0"></a>
   <a href="https://www.python.org/" title="Visit the Python website"><img src="assets/skillcomposer/badges/badge-python.svg" alt="Python 3.10+"></a>
   <a href="#msr-bench-download" title="View the MSR-Bench download"><img src="assets/skillcomposer/badges/badge-benchmark.svg" alt="MSR-Bench 3,000 queries"></a>
-  <a href="#skillcomposer-rank-download" title="View the merged model and LoRA adapter downloads"><img src="assets/skillcomposer/badges/badge-model.svg" alt="SkillComposer-Rank-0.6B"></a>
+  <a href="#paco-rank-download" title="View the merged model and LoRA adapter downloads"><img src="assets/skillcomposer/badges/badge-model.svg" alt="PaCo-Rank-0.6B"></a>
 </p>
 
 <p align="center">
@@ -17,9 +17,9 @@
   <a href="#installation">🛠️&nbsp;Setup</a> &nbsp;
   <a href="#data-preparation">📄&nbsp;Data</a><br>
   <a href="#downloads">📥&nbsp;Downloads</a> &nbsp;
-  <a href="#run-the-full-skillcomposer-pipeline">🚀&nbsp;Pipeline</a> &nbsp;
+  <a href="#run-the-full-pacoskill-pipeline">🚀&nbsp;Pipeline</a> &nbsp;
   <a href="#quick-start">⚡&nbsp;Quick&nbsp;Start</a> &nbsp;
-  <a href="#train-skillcomposer-rank-with-path-credit-grpo">🧠&nbsp;Training</a>
+  <a href="#train-paco-rank-with-path-credit-grpo">🧠&nbsp;Training</a>
 </p>
 
 <p align="center">
@@ -32,9 +32,9 @@
 
 ## 📖 Project Introduction
 
-*“Analyze monthly sales in Python and plot a bar chart.”* A skill that calculates monthly totals handles only part of this request. **SkillComposer** searches for both analysis and visualization skills, then checks whether the selected set covers the whole task.
+*“Analyze monthly sales in Python and plot a bar chart.”* A skill that calculates monthly totals handles only part of this request. **PaCoSkill** searches for both analysis and visualization skills, then checks whether the selected set covers the whole task.
 
-This repository provides **SkillComposer** end-to-end multi-skill retrieval from raw queries, the **MSR-Bench** ranking evaluator, the **SkillComposer-Rank-0.6B** inference scorer, the **first-stage skill-set selector**, and the **Path Credit GRPO** trainer.
+This repository provides **PaCoSkill** end-to-end multi-skill retrieval from raw queries, the **MSR-Bench** ranking evaluator, the **PaCo-Rank-0.6B** inference scorer, the **first-stage skill-set selector**, and the **Path Credit GRPO** trainer.
 
 > 📊 **SetCom** · **50.40%** on MSR-Bench (overall) and **71.36%** on SkillRet.
 
@@ -45,11 +45,11 @@ This repository provides **SkillComposer** end-to-end multi-skill retrieval from
 ## ✨ Key Features
 
 - 🔍 **Find complementary skills** by searching with the original query and its subqueries.
-- 🧭 **Score skills in context** with SkillComposer-Rank, which uses the queries leading to each subtask.
+- 🧭 **Score skills in context** with PaCo-Rank, which uses the queries leading to each subtask.
 - 🧩 **Select a skill set** using relevance, coverage, and diversity.
 - 🔄 **Check for gaps** against skill documentation and search again for unmet requirements.
 - 🧪 **Evaluate rankings** with SetCom, R@5, and R@10.
-- 🧠 **Train SkillComposer-Rank** on contrastive path pairs with Path Credit GRPO.
+- 🧠 **Train PaCo-Rank** on contrastive path pairs with Path Credit GRPO.
 
 ---
 
@@ -58,7 +58,7 @@ This repository provides **SkillComposer** end-to-end multi-skill retrieval from
 ## 📂 Directory Structure
 
 ```text
-SkillComposer/
+PaCoSkill/
 ├── skillcomposer/                 # Retrieval, reranking, selection and reflection
 │   ├── __init__.py
 │   ├── audit.py                   # Verification and iterative refinement
@@ -66,7 +66,7 @@ SkillComposer/
 │   ├── evidence.py                # Cached evidence from skill documents
 │   ├── paths.py                   # Query paths and their ancestors
 │   ├── prompts.py                 # Decomposition, verification and search prompts
-│   ├── reranker.py                # SkillComposer-Rank model loading and inference
+│   ├── reranker.py                # PaCo-Rank model loading and inference
 │   ├── retrieve.py                # End-to-end retrieval
 │   ├── score.py                   # Single-path and multi-view scores
 │   └── selector.py                # Skill-set selection
@@ -97,13 +97,13 @@ SkillComposer/
 🐍 Use **Python 3.10+**. Run the installation commands from the repository root.
 
 ```bash
-git clone https://github.com/Edwinbe/SkillComposer.git
-cd SkillComposer
+git clone https://github.com/Edwinbe/PaCoSkill.git
+cd PaCoSkill
 ```
 
-Choose an installation for your task. The [package configuration](https://github.com/Edwinbe/SkillComposer/blob/main/pyproject.toml) lists the dependencies for each option.
+Choose an installation for your task. The [package configuration](https://github.com/Edwinbe/PaCoSkill/blob/main/pyproject.toml) lists the dependencies for each option.
 
-🚀 **Full pipeline** · Use a separate vLLM server and a SkillComposer-Rank checkpoint.
+🚀 **Full pipeline** · Use a separate vLLM server and a PaCo-Rank checkpoint.
 
 ```bash
 python -m pip install ".[pipeline]"
@@ -121,13 +121,13 @@ python -m pip install ".[training]"
 
 ## 📥 Downloads
 
-Benchmark files and the trained LoRA checkpoint are attached to the [`v0.1.0` Release](https://github.com/Edwinbe/SkillComposer/releases/tag/v0.1.0).
+Benchmark files and the trained LoRA checkpoint are attached to the [`v0.1.0` Release](https://github.com/Edwinbe/PaCoSkill/releases/tag/v0.1.0).
 
 | Resource | Download & license |
 | :--- | :---: |
-| <a name="msr-bench-download"></a>📚 **Benchmark** (`MSR-Bench`)<br>3,000 queries + 34,972 skills | [`MSR-Bench_3000_hf.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/MSR-Bench_3000_hf.zip)<br><sub>CC BY 4.0</sub> |
-| <a name="skillcomposer-rank-download"></a>📦 **Full Merged Checkpoint** (`SkillComposer-Rank-0.6B-Full`)<br>standalone merged 0.6B model on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B-Full.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B-Full.zip)<br><sub>Apache-2.0</sub> |
-| 🔌 **LoRA Adapter** (`SkillComposer-Rank-0.6B`)<br>PEFT LoRA adapter on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B.zip)<br><sub>Apache-2.0</sub> |
+| <a name="msr-bench-download"></a>📚 **Benchmark** (`MSR-Bench`)<br>3,000 queries + 34,972 skills | [`MSR-Bench_3000_hf.zip`](https://github.com/Edwinbe/PaCoSkill/releases/download/v0.1.0/MSR-Bench_3000_hf.zip)<br><sub>CC BY 4.0</sub> |
+| <a name="paco-rank-download"></a>📦 **Full Merged Checkpoint** (`PaCo-Rank-0.6B-Full`)<br>standalone merged 0.6B model on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`PaCo-Rank-0.6B-Full.zip`](https://github.com/Edwinbe/PaCoSkill/releases/download/v0.1.0/Path-Rank-0.6B-Full.zip)<br><sub>Apache-2.0</sub> |
+| 🔌 **LoRA Adapter** (`PaCo-Rank-0.6B`)<br>PEFT LoRA adapter on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`PaCo-Rank-0.6B.zip`](https://github.com/Edwinbe/PaCoSkill/releases/download/v0.1.0/Path-Rank-0.6B.zip)<br><sub>Apache-2.0</sub> |
 
 ---
 
@@ -147,18 +147,18 @@ MSR-Bench_3000_hf/
     └── skill.jsonl
 ```
 
-Choose one of the two SkillComposer-Rank downloads and extract it before use.
+Choose one of the two PaCo-Rank downloads and extract it before use.
 
 - 🔌 **LoRA adapter** · Point `--adapter` to the directory containing `adapter_config.json`.
 - 📦 **Merged model** · Pass the model directory to `msr-retrieve --base` or `msr-score --backbone`.
 
 ---
 
-<a name="run-the-full-skillcomposer-pipeline"></a>
+<a name="run-the-full-pacoskill-pipeline"></a>
 
-## 🚀 Run the Full SkillComposer Pipeline
+## 🚀 Run the Full PaCoSkill Pipeline
 
-`msr-retrieve` runs the three-phase SkillComposer pipeline from raw queries and a skill library.
+`msr-retrieve` runs the three-phase PaCoSkill pipeline from raw queries and a skill library.
 
 <p align="center">
   <a href="assets/skillcomposer/figures/framework.png">
@@ -167,7 +167,7 @@ Choose one of the two SkillComposer-Rank downloads and extract it before use.
 </p>
 
 1. 🔍 **Decomposed Retrieval**<br>Uses `Qwen/Qwen3.5-9B` to decompose each query into capability requirements and `tencent/R3-embedding-0.6b` to recall 15 candidates for the root query and 3 per subquery.
-2. 🧭 **Path-Aware Reranking**<br>Uses `SkillComposer-Rank-0.6B` to score root and full query paths, selecting the optimal skill subset via relevance, coverage, and diversity.
+2. 🧭 **Path-Aware Reranking**<br>Uses `PaCo-Rank-0.6B` to score root and full query paths, selecting the optimal skill subset via relevance, coverage, and diversity.
 3. 🔄 **Reflection and Iteration**<br>Verifies the selected skill bundle against skill documentation, generates targeted follow-up search queries for unresolved requirements (recalling 5 candidates per new query), and iteratively refines the selection for up to 5 rounds.
 
 <a name="quick-start"></a>
@@ -182,22 +182,22 @@ vllm serve Qwen/Qwen3.5-9B \
   --host 127.0.0.1 --port 8000 --max-model-len 32768
 ```
 
-**2. 📦 Install pipeline dependencies** and run `msr-retrieve` (using either `--adapter /path/to/SkillComposer-Rank-0.6B` or `--base /path/to/SkillComposer-Rank-0.6B-Full`).
+**2. 📦 Install pipeline dependencies** and run `msr-retrieve` (using either `--adapter /path/to/PaCo-Rank-0.6B` or `--base /path/to/PaCo-Rank-0.6B-Full`).
 
 ```bash
 python -m pip install ".[pipeline]"
 msr-retrieve \
   --benchmark /path/to/MSR-Bench_3000_hf \
-  --adapter /path/to/SkillComposer-Rank-0.6B \
-  --run-dir runs/msr-skillcomposer
-msr-evaluate runs/msr-skillcomposer/predictions.jsonl \
+  --adapter /path/to/PaCo-Rank-0.6B \
+  --run-dir runs/msr-pacoskill
+msr-evaluate runs/msr-pacoskill/predictions.jsonl \
   --root /path/to/MSR-Bench_3000_hf
 ```
 ---
 
-<a name="train-skillcomposer-rank-with-path-credit-grpo"></a>
+<a name="train-paco-rank-with-path-credit-grpo"></a>
 
-## 🧠 Train SkillComposer-Rank with Path Credit GRPO
+## 🧠 Train PaCo-Rank with Path Credit GRPO
 
 <p align="center">
   <a href="assets/skillcomposer/figures/path-credit-grpo.png">
@@ -213,7 +213,7 @@ torchrun --standalone --nproc-per-node=2 -m training.train \
   --train train.jsonl \
   --library /path/to/MSR-Bench_3000_hf/skill/skill.jsonl \
   --backbone /path/to/R3-rerank-0.6b \
-  --output runs/skillcomposer-rank
+  --output runs/paco-rank
 ```
 
 <a name="training-data"></a>
