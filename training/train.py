@@ -1,4 +1,4 @@
-"""Distributed two-GPU Path Credit GRPO trainer for Path-Rank."""
+"""Distributed two-GPU Path Credit GRPO trainer for PaCo-Rank."""
 import argparse
 from datetime import timedelta
 import json
@@ -13,7 +13,7 @@ import torch.distributed as dist
 from .common import load_config, rows, save, seed_all
 from .dataset import load_library, load_pairs, masks_for
 from .path_credit_grpo import build_pa_grpo_rollout, pa_grpo_loss
-from skillcomposer.reranker import PathReranker
+from pacoskill.reranker import PathReranker
 
 
 def sum_gradients(parameters):
@@ -225,7 +225,7 @@ def run(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train Path-Rank with Path Credit GRPO")
+    parser = argparse.ArgumentParser(description="Train PaCo-Rank with Path Credit GRPO")
     parser.add_argument("--train", required=True, type=Path, help="Path-pair JSONL")
     parser.add_argument("--library", required=True, type=Path, help="Skill library JSONL")
     parser.add_argument("--backbone", required=True, type=Path, help="Local R3 reranker checkpoint directory")

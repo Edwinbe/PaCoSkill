@@ -1,4 +1,4 @@
-"""Evidence, constraint, and rank-acceptance rules used by SkillComposer."""
+"""Evidence, constraint, and rank-acceptance rules used by PaCoSkill."""
 import copy
 import hashlib
 import json

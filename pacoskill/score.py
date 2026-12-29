@@ -1,4 +1,4 @@
-"""Score candidate skills on MSR-Bench queries or query paths with Path-Rank."""
+"""Score candidate skills on MSR-Bench queries or query paths with PaCo-Rank."""
 import argparse
 import json
 from pathlib import Path
@@ -92,7 +92,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path, help="JSONL with queries/paths and candidate_ids")
     parser.add_argument("--library", required=True, type=Path, help="MSR-Bench skill/skill.jsonl or library JSONL")
-    parser.add_argument("--adapter", type=Path, default=None, help="Path-Rank LoRA checkpoint directory")
+    parser.add_argument("--adapter", type=Path, default=None, help="PaCo-Rank LoRA checkpoint directory")
     parser.add_argument(
         "--backbone",
         default=None,

@@ -1,4 +1,4 @@
-"""Run SkillComposer from original queries and a skill library."""
+"""Run PaCoSkill from original queries and a skill library."""
 import argparse
 import json
 from pathlib import Path
@@ -162,7 +162,7 @@ class RetrievalBackend:
                 [(query, self.score_docs[sid]) for query, sid in missing], microbatch=self.microbatch
             )
             if len(values) != len(missing) or not np.isfinite(values).all():
-                raise ValueError("Path-Rank returned invalid scores")
+                raise ValueError("PaCo-Rank returned invalid scores")
             cached.update(zip(missing, values))
         row["parent_logits"] = [cached[root, sid] for sid in ids]
         row["path_logits"] = {pid: [cached[text, sid] for sid in ids] for pid, text in paths.items()}
@@ -247,10 +247,10 @@ def parse_args(argv=None):
     inputs.add_argument("--queries", type=Path, help="JSONL with query_id and query")
     inputs.add_argument("--benchmark", type=Path, help="Extracted MSR-Bench release directory")
     parser.add_argument("--library", type=Path, help="JSONL with id and text (default: benchmark's public corpus)")
-    parser.add_argument("--score-library", type=Path, help="Optional separate, frozen Path-Rank document JSONL")
+    parser.add_argument("--score-library", type=Path, help="Optional separate, frozen PaCo-Rank document JSONL")
     parser.add_argument("--frozen-embeddings", type=Path, help="Optional existing .npy in the exact skill-library row order")
-    parser.add_argument("--adapter", type=Path, help="Extracted Path-Rank-0.6B LoRA directory")
-    parser.add_argument("--base", help="Standalone Path-Rank model or base R3 reranker path / Hugging Face ID")
+    parser.add_argument("--adapter", type=Path, help="Extracted PaCo-Rank-0.6B LoRA directory")
+    parser.add_argument("--base", help="Standalone PaCo-Rank model or base R3 reranker path / Hugging Face ID")
     parser.add_argument("--embedding-model", default=EMBEDDING_MODEL)
     parser.add_argument("--embedding-revision")
     parser.add_argument("--qwen-tokenizer", default=CONFIG["model"])
@@ -274,7 +274,7 @@ def parse_args(argv=None):
     if args.adapter is None and args.base is None:
         parser.error("Supply --adapter (LoRA directory) or --base (standalone model path / Hugging Face ID)")
     if args.adapter is not None and not (args.adapter / "adapter_config.json").is_file():
-        parser.error("--adapter must point to an extracted Path-Rank adapter directory")
+        parser.error("--adapter must point to an extracted PaCo-Rank adapter directory")
     endpoint = urlsplit(args.qwen_url)
     if endpoint.scheme not in ("http", "https") or not endpoint.hostname or endpoint.username or endpoint.query or endpoint.fragment:
         parser.error("--qwen-url must be an OpenAI-compatible base URL without credentials or query parameters")

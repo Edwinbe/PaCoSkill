@@ -5,15 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "msrbench"
 version = "0.1.0"
-description = "SkillComposer multi-skill retrieval, MSR-Bench evaluation, and Path-Rank inference and training"
+description = "PaCoSkill multi-skill retrieval, MSR-Bench evaluation, and PaCo-Rank inference and training"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26"]
 
 [project.urls]
-Homepage = "https://github.com/Edwinbe/SkillComposer"
-Repository = "https://github.com/Edwinbe/SkillComposer"
+Homepage = "https://github.com/Edwinbe/PaCoSkill"
+Repository = "https://github.com/Edwinbe/PaCoSkill"
 
 [project.optional-dependencies]
 selector = ["numpy>=1.26"]
@@ -31,13 +31,13 @@ pipeline = [
 ]
 
 [project.scripts]
-msr-retrieve = "skillcomposer.retrieve:main"
+msr-retrieve = "pacoskill.retrieve:main"
 msr-evaluate = "evaluation.evaluate:main"
-msr-select = "skillcomposer.selector:main"
-msr-score = "skillcomposer.score:main"
+msr-select = "pacoskill.selector:main"
+msr-score = "pacoskill.score:main"
 
 [tool.setuptools.packages.find]
-include = ["skillcomposer*", "training*", "evaluation*"]
+include = ["pacoskill*", "training*", "evaluation*"]
 
 [tool.setuptools.package-data]
 "training" = ["defaults.yaml"]

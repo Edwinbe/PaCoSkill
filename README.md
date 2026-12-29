@@ -1,13 +1,13 @@
 <h1 align="center">
-  <img src="assets/skillcomposer/logo.png" alt="PaCoSkill" width="480"><br>
+  <img src="assets/pacoskill/logo.png" alt="PaCoSkill" width="480"><br>
   <sup>Beyond Individual Matching: Towards Compositional Multi-Skill Retrieval</sup>
 </h1>
 
 <p align="center">
-  <a href="https://github.com/Edwinbe/PaCoSkill/releases/tag/v0.1.0" title="View the v0.1.0 release on GitHub"><img src="assets/skillcomposer/badges/badge-release.svg" alt="Release v0.1.0"></a>
-  <a href="https://www.python.org/" title="Visit the Python website"><img src="assets/skillcomposer/badges/badge-python.svg" alt="Python 3.10+"></a>
-  <a href="#msr-bench-download" title="View the MSR-Bench download"><img src="assets/skillcomposer/badges/badge-benchmark.svg" alt="MSR-Bench 3,000 queries"></a>
-  <a href="#paco-rank-download" title="View the merged model and LoRA adapter downloads"><img src="assets/skillcomposer/badges/badge-model.svg" alt="PaCo-Rank-0.6B"></a>
+  <a href="https://github.com/Edwinbe/PaCoSkill/releases/tag/v0.1.0" title="View the v0.1.0 release on GitHub"><img src="assets/pacoskill/badges/badge-release.svg" alt="Release v0.1.0"></a>
+  <a href="https://www.python.org/" title="Visit the Python website"><img src="assets/pacoskill/badges/badge-python.svg" alt="Python 3.10+"></a>
+  <a href="#msr-bench-download" title="View the MSR-Bench download"><img src="assets/pacoskill/badges/badge-benchmark.svg" alt="MSR-Bench 3,000 queries"></a>
+  <a href="#paco-rank-download" title="View the merged model and LoRA adapter downloads"><img src="assets/pacoskill/badges/badge-model.svg" alt="PaCo-Rank-0.6B"></a>
 </p>
 
 <p align="center">
@@ -23,8 +23,8 @@
 </p>
 
 <p align="center">
-  <a href="assets/skillcomposer/figures/skill-retrieval.png">
-    <img src="assets/skillcomposer/figures/skill-retrieval.png" alt="Figure 1. Single-skill retrieval for PDF conversion and multi-skill retrieval for Python programming and data visualization." width="700">
+  <a href="assets/pacoskill/figures/skill-retrieval.png">
+    <img src="assets/pacoskill/figures/skill-retrieval.png" alt="Figure 1. Single-skill retrieval for PDF conversion and multi-skill retrieval for Python programming and data visualization." width="700">
   </a>
 </p>
 
@@ -59,7 +59,7 @@ This repository provides **PaCoSkill** end-to-end multi-skill retrieval from raw
 
 ```text
 PaCoSkill/
-├── skillcomposer/                 # Retrieval, reranking, selection and reflection
+├── pacoskill/                     # Retrieval, reranking, selection and reflection
 │   ├── __init__.py
 │   ├── audit.py                   # Verification and iterative refinement
 │   ├── audit_rules.py             # Evidence and selection checks
@@ -161,8 +161,8 @@ Choose one of the two PaCo-Rank downloads and extract it before use.
 `msr-retrieve` runs the three-phase PaCoSkill pipeline from raw queries and a skill library.
 
 <p align="center">
-  <a href="assets/skillcomposer/figures/framework.png">
-    <img src="assets/skillcomposer/figures/framework.png" alt="Figure 2 (top). Decomposed Retrieval, Path-Aware Reranking, and Reflection and Iteration." width="100%">
+  <a href="assets/pacoskill/figures/framework.png">
+    <img src="assets/pacoskill/figures/framework.png" alt="Figure 2 (top). Decomposed Retrieval, Path-Aware Reranking, and Reflection and Iteration." width="100%">
   </a>
 </p>
 
@@ -200,8 +200,8 @@ msr-evaluate runs/msr-pacoskill/predictions.jsonl \
 ## 🧠 Train PaCo-Rank with Path Credit GRPO
 
 <p align="center">
-  <a href="assets/skillcomposer/figures/path-credit-grpo.png">
-    <img src="assets/skillcomposer/figures/path-credit-grpo.png" alt="Figure 2 (bottom). Path Credit GRPO training instance, path credit assignment, and policy optimization." width="100%">
+  <a href="assets/pacoskill/figures/path-credit-grpo.png">
+    <img src="assets/pacoskill/figures/path-credit-grpo.png" alt="Figure 2 (bottom). Path Credit GRPO training instance, path credit assignment, and policy optimization." width="100%">
   </a>
 </p>
 
