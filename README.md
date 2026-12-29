@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="assets/skillcomposer/SkillComposer_logo.png" alt="SkillComposer" width="480"><br>
+  <img src="assets/skillcomposer/logo.png" alt="SkillComposer" width="480"><br>
   <sup>Beyond Individual Matching: Towards Compositional Multi-Skill Retrieval</sup>
 </h1>
 
