@@ -229,8 +229,7 @@ torchrun --standalone --nproc-per-node=2 -m training.train \
 | `positive_skill_ids_a`<br>`positive_skill_ids_b` | ✅ Positive skill IDs for each path state (each state must include at least one positive and one negative candidate) |
 | `key_node_index`<br>`task_family_id`<br>*(optional)* | 🏷️ Optional metadata fields (`task_family_id` is used by `split_pairs` to group related pairs) |
 
-<details>
-<summary>🧾 <strong>Example training record</strong> · Two paths with a shared leaf</summary>
+🧾 **Example training record** · Two paths with a shared leaf
 
 This synthetic pair uses placeholder skill IDs. The same final question calls for aggregation on path A and plotting on path B. The record below spans multiple lines for readability. Save each pair on one line in `train.jsonl`.
 
@@ -245,8 +244,6 @@ This synthetic pair uses placeholder skill IDs. The same final question calls fo
   "positive_skill_ids_b": ["s02"]
 }
 ```
-
-</details>
 
 <a name="configuration"></a>
 
