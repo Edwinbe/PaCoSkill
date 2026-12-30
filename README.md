@@ -121,8 +121,10 @@ python -m pip install ".[training]"
 
 ## 📥 Downloads
 
-- <a name="msr-bench-download"></a>**MSR-Bench** · [Hugging Face]()
-- <a name="paco-rank-download"></a>**PaCo-Rank** · [Hugging Face]()
+You can download our benchmark **MSR-Bench** and our reranking model **PaCo-Rank** from Hugging Face.
+
+- <a name="msr-bench-download"></a>**MSR-Bench** &nbsp;[<img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-sm.svg" alt="Dataset on Hugging Face" height="24" align="center">]()
+- <a name="paco-rank-download"></a>**PaCo-Rank** &nbsp;[<img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="Model on Hugging Face" height="24" align="center">]()
 
 ---
 
