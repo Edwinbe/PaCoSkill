@@ -7,7 +7,7 @@
   <a href="https://github.com/Edwinbe/PaCoSkill/releases/tag/v0.1.0" title="View the v0.1.0 release on GitHub"><img src="assets/pacoskill/badges/badge-release.svg" alt="Release v0.1.0"></a>
   <a href="https://www.python.org/" title="Visit the Python website"><img src="assets/pacoskill/badges/badge-python.svg" alt="Python 3.10+"></a>
   <a href="#msr-bench-download" title="View the MSR-Bench download"><img src="assets/pacoskill/badges/badge-benchmark.svg" alt="MSR-Bench 3,000 queries"></a>
-  <a href="#paco-rank-download" title="View the merged model and LoRA adapter downloads"><img src="assets/pacoskill/badges/badge-model.svg" alt="PaCo-Rank-0.6B"></a>
+  <a href="#paco-rank-download" title="View the PaCo-Rank download"><img src="assets/pacoskill/badges/badge-model.svg" alt="PaCo-Rank-0.6B"></a>
 </p>
 
 <p align="center">
@@ -121,13 +121,8 @@ python -m pip install ".[training]"
 
 ## 📥 Downloads
 
-Benchmark files and the trained LoRA checkpoint are attached to the [`v0.1.0` Release](https://github.com/Edwinbe/PaCoSkill/releases/tag/v0.1.0).
-
-| Resource | Download & license |
-| :--- | :---: |
-| <a name="msr-bench-download"></a>📚 **Benchmark** (`MSR-Bench`)<br>3,000 queries + 34,972 skills | [`MSR-Bench_3000_hf.zip`](https://github.com/Edwinbe/PaCoSkill/releases/download/v0.1.0/MSR-Bench_3000_hf.zip)<br><sub>CC BY 4.0</sub> |
-| <a name="paco-rank-download"></a>📦 **Full Merged Checkpoint** (`PaCo-Rank-0.6B-Full`)<br>standalone merged 0.6B model on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`PaCo-Rank-0.6B-Full.zip`](https://github.com/Edwinbe/PaCoSkill/releases/download/v0.1.0/Path-Rank-0.6B-Full.zip)<br><sub>Apache-2.0</sub> |
-| 🔌 **LoRA Adapter** (`PaCo-Rank-0.6B`)<br>PEFT LoRA adapter on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`PaCo-Rank-0.6B.zip`](https://github.com/Edwinbe/PaCoSkill/releases/download/v0.1.0/Path-Rank-0.6B.zip)<br><sub>Apache-2.0</sub> |
+- <a name="msr-bench-download"></a>**MSR-Bench** · [Hugging Face]()
+- <a name="paco-rank-download"></a>**PaCo-Rank** · [Hugging Face]()
 
 ---
 
@@ -147,7 +142,7 @@ MSR-Bench_3000_hf/
     └── skill.jsonl
 ```
 
-Choose one of the two PaCo-Rank downloads and extract it before use.
+Choose the option that matches your PaCo-Rank checkpoint format.
 
 - 🔌 **LoRA adapter** · Point `--adapter` to the directory containing `adapter_config.json`.
 - 📦 **Merged model** · Pass the model directory to `msr-retrieve --base` or `msr-score --backbone`.
